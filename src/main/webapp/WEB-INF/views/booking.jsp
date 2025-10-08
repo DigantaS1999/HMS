@@ -220,6 +220,19 @@ img {
 
 
 	<script type="text/javascript">
+	
+	 	const today = new Date().toISOString().split('T')[0];
+		document.getElementById('checkIn').setAttribute('min', today);
+		document.getElementById('checkOut').setAttribute('min', today);
+	    
+	function getCookie(name) {
+	    let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+	    return match ? match[2] : null;
+	}
+
+	let token = getCookie("JWT-TOKEN");
+
+
 		let hotelId, roomId;
 		let roomPrice;
 		window.onload = function() {
@@ -242,6 +255,9 @@ img {
 					url : "${pageContext.request.contextPath}/booking",
 					type : "POST",
 					contentType : "application/json",
+					headers: {
+				        "Authorization": "Bearer " + token
+				    },
 					data : JSON.stringify({
 								checkIn : $("input[name='checkIn']").val(),
 								checkOut : $("input[name='checkOut']").val(),
@@ -299,6 +315,10 @@ img {
                  alert("Please select both checkIn Date and checkOut Date.");
                  return;
              }
+             
+           /*   if (!validateFromDate(dateInput)) {
+     		 	console.log("Date must be today or a future date.");
+     		 } */
 
              let fromDate = new Date(fromDateVal);
              let toDate = new Date(toDateVal);
@@ -334,6 +354,23 @@ img {
             // Open the Bootstrap modal
             $('#bookRoomModal').modal('show');
         }
+		
+		function validateDate(inputDate) {
+		    // Get today's date and reset time to midnight for accurate comparison
+		    const today = new Date();
+		    today.setHours(0, 0, 0, 0);
+
+		    // Convert input string to a Date object
+		    const fromDate = new Date(inputDate);
+		    fromDate.setHours(0, 0, 0, 0);
+
+		    // Check if the date is today or in the future
+		    if (fromDate < today) {
+		        return false; // Invalid date
+		    }
+		    return true; // Valid date
+		}
+
 	</script>
 
 </body>

@@ -139,7 +139,12 @@
 	</div>
 
 	<script type="text/javascript">
-		
+	function getCookie(name) {
+	    let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+	    return match ? match[2] : null;
+	}
+
+	let token = getCookie("JWT-TOKEN");
 
 		// Call the dataTables jQuery plugin
 		$(document).ready(function() {
@@ -160,6 +165,9 @@
 						url : "${pageContext.request.contextPath}/hotel",
 						type : "POST",
 						contentType : "application/json",
+						headers: {
+					        "Authorization": "Bearer " + token
+					    },
 						data : JSON.stringify({
 									hotelName : $(
 											"input[name='hotelName']")
@@ -207,6 +215,9 @@
 						url : "${pageContext.request.contextPath}/hotel",
 						type : "PUT",
 						contentType : "application/json",
+						headers: {
+					        "Authorization": "Bearer " + token
+					    },
 						data : JSON.stringify({
 							hotelId : $(
 							"input[name='hotelId']")
@@ -262,6 +273,9 @@
 				url : "${pageContext.request.contextPath}/hotel",
 				type : "GET", // comma fixed here
 				dataType : "json",
+				headers: {
+			        "Authorization": "Bearer " + token
+			    },
 				success : function(response) {
 					console.log(response);
 
@@ -326,6 +340,9 @@
 			    url: "${pageContext.request.contextPath}/hotel/findById/" + hotelId,
 			    method: "GET",
 			    dataType: "json", // ensures JSON parsing
+			    headers: {
+			        "Authorization": "Bearer " + token
+			    },
 			    success: function(response) {
 			    	console.log(response)
 			    	const h = response.data;
@@ -350,7 +367,10 @@
 			if (confirm("Delete this hotel?")) {
 				$.ajax({
 					url: "${pageContext.request.contextPath}/hotel/" + hotelId,
-					type: "DELETE"
+					type: "DELETE",
+						headers: {
+					        "Authorization": "Bearer " + token
+					    },
 				}).done(function() {
 					//loadEvents();
 					alert("hotel deleted successfully!");

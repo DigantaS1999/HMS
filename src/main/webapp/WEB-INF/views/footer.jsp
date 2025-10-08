@@ -18,7 +18,7 @@
 			<div class="modal-footer">
 				<button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
 				<a class="btn btn-primary"
-					href="${pageContext.request.contextPath}/login">Logout</a>
+					href="${pageContext.request.contextPath}/auth/logout">Logout</a>
 			</div>
 		</div>
 	</div>
@@ -59,4 +59,3 @@
 	src="<c:url value='/resources/vendor/datatables/jquery.dataTables.min.js' />"></script>
 <script
 	src="<c:url value='/resources/vendor/datatables/dataTables.bootstrap4.min.js' />"></script>
-	

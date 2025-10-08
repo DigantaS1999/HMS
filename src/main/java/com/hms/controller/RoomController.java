@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.hms.model.Room;
-import com.hms.service.HotelServiceImpl;
 import com.hms.service.RoomService;
 import com.hms.utils.ApiResponse;
 

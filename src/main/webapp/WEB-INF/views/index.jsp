@@ -10,6 +10,7 @@
 <style>
 .page {
 	position: relative;
+	padding: 30px;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -41,7 +42,7 @@
 
 				<!-- Topbar -->
 				<nav
-					class="navbar navbar-expand navbar-light bg-white topbar static-top shadow">
+					class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
 					<!-- Sidebar - Brand -->
 					<a
 						class="sidebar-brand d-flex align-items-center justify-content-center"

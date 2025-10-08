@@ -57,6 +57,14 @@
 
 
 	<script type="text/javascript">
+	function getCookie(name) {
+	    let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+	    return match ? match[2] : null;
+	}
+
+	let token = getCookie("JWT-TOKEN");
+
+
 		
 
 		// Call the dataTables jQuery plugin
@@ -69,6 +77,9 @@
 				url : "${pageContext.request.contextPath}/hotel",
 				type : "GET", // comma fixed here
 				dataType : "json",
+				headers: {
+			        "Authorization": "Bearer " + token
+			    },
 				success : function(response) {
 					console.log(response);
 
