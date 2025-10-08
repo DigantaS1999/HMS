@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.hms.model.Room;
+import com.hms.model.Room.RoomStatus;
 
 @Repository
 public class RoomDAOImpl implements RoomDAO {
@@ -43,7 +44,7 @@ public class RoomDAOImpl implements RoomDAO {
 
 		List<Room> room = session
 				.createQuery("SELECT r FROM Room r WHERE r.roomNumber = :roomNumber AND r.roomType = :roomType AND "
-						+ "r.hotel.hotelId=:hotelId", Room.class)
+						+ "r.hotelId=:hotelId", Room.class)
 				.setParameter("roomNumber", roomNumber).setParameter("roomType", roomType)
 				.setParameter("hotelId", hotelId).getResultList();
 		tx.commit();
@@ -83,8 +84,18 @@ public class RoomDAOImpl implements RoomDAO {
 		List<Room> roomList = session.createQuery("from Room", Room.class).getResultList();
 		tx.commit();
 		session.close();
-
 		return roomList;
 	}
-
+	
+	@Override
+	public List<Room> findByHotelId(int hotelId) {
+		Session session = sessionFactory.openSession();
+		Transaction tx = session.beginTransaction();
+		List<Room> roomList = session.createQuery("from Room r where r.hotelId = :hotelId and r.roomStatus= :roomStatus", Room.class)
+				.setParameter("hotelId",hotelId).setParameter("roomStatus",RoomStatus.AVAILABLE)
+				.getResultList();
+		tx.commit();
+		session.close();
+		return roomList;
+	}
 }

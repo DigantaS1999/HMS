@@ -26,7 +26,7 @@ public class RoomController {
 	@Autowired
 	private RoomService roomService;
 
-	@PostMapping
+	@PostMapping(consumes = "application/json", produces = "application/json")
 	public ApiResponse addRoom(@RequestBody Room room) {
 		log.info("inside addRoom");
 		log.info("Room : " + room);

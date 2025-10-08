@@ -11,7 +11,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "rooms")
@@ -27,6 +27,8 @@ public class Room {
 	private double price;
 	@Column(nullable = false)
 	private int capacity;
+	@Column(nullable = false)
+	private int hotelId;
 
 	public enum RoomStatus {
 		AVAILABLE, BOOKED
@@ -36,10 +38,10 @@ public class Room {
 	@Column(nullable = false)
 	private RoomStatus roomStatus;
 
-	@ManyToOne
-	@JoinColumn(name = "hotelId", nullable = false)
-	@JsonBackReference
-	private Hotel hotel;
+//	@ManyToOne
+//	@JoinColumn(name = "hotelId")
+//	@JsonIgnore
+//	private Hotel hotel;
 
 	public Room() {
 
@@ -85,20 +87,21 @@ public class Room {
 		this.capacity = capacity;
 	}
 
-	public Hotel getHotel() {
-		return hotel;
-	}
-
-	public void setHotel(Hotel hotel) {
-		this.hotel = hotel;
-	}
-
 	public RoomStatus getRoomStatus() {
 		return roomStatus;
 	}
 
 	public void setRoomStatus(RoomStatus roomStatus) {
 		this.roomStatus = roomStatus;
+	}
+	
+
+	public int getHotelId() {
+		return hotelId;
+	}
+
+	public void setHotelId(int hotelId) {
+		this.hotelId = hotelId;
 	}
 
 	@Override

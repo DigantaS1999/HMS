@@ -33,19 +33,19 @@ public class HotelController {
 
 	}
 
-	@GetMapping("findById/{hotelId}")
+	@GetMapping("/findById/{hotelId}")
 	public ApiResponse searchHotelById(@PathVariable int hotelId) {
 		log.info("inside searchHotelById");
 		return hotelService.findByHotelId(hotelId);
 	}
 
-	@GetMapping("findByCity/{hotelCity}")
+	@GetMapping("/findByCity/{hotelCity}")
 	public ApiResponse searchHotelByCity(@PathVariable String hotelCity) {
 		log.info("inside searchHotelByCity");
 		return hotelService.findByHotelCity(hotelCity);
 	}
 
-	@GetMapping("findByName/{hotelName}")
+	@GetMapping("/findByName/{hotelName}")
 	public ApiResponse searchHotelByName(@PathVariable String hotelName) {
 		log.info("inside searchHotelByName");
 		return hotelService.findByHotelName(hotelName);

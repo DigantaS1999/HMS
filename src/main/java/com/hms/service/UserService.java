@@ -8,17 +8,17 @@ import com.hms.utils.ApiResponse;
 public interface UserService {
 
 	ApiResponse login(String userName, String password);
-	
+
 	ApiResponse register(User user);
 
-	User findByUserId(int userId);
+	ApiResponse findByUserId(int userId);
 
-	User findByUserName(String userName);
+	ApiResponse findByUserName(String userName);
 
-	List<User> fingAllUser();
+	ApiResponse fingAllUser();
 
-	void deleteById(int userId);
+	ApiResponse deleteById(int userId);
 
-	void updateUser(User user);
+	ApiResponse updateUser(User user);
 
 }

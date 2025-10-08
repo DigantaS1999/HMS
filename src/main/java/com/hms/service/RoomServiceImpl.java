@@ -1,5 +1,6 @@
 package com.hms.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.logging.log4j.LogManager;
@@ -24,8 +25,7 @@ public class RoomServiceImpl implements RoomService {
 
 		ApiResponse apiResponse = null;
 		try {
-			Room room1 = roomDao.findByRoomNumberAndType(room.getRoomNumber(), room.getRoomType(),
-					room.getHotel().getHotelId());
+			Room room1 = roomDao.findByRoomNumberAndType(room.getRoomNumber(), room.getRoomType(), room.getHotelId());
 			log.info("Room : " + room);
 			if (room1 != null) {
 				apiResponse = new ApiResponse("failed", "Room already added");
@@ -116,6 +116,20 @@ public class RoomServiceImpl implements RoomService {
 		log.info("ApiResponse : " + apiResponse);
 
 		return apiResponse;
+	}
+
+	@Override
+	public List<Room> findByHotelId(int hotelId) {
+		List<Room> roomList = new ArrayList<Room>();
+		try {
+			roomList = roomDao.findByHotelId(hotelId);
+
+		} catch (Exception e) {
+			log.error("Exception : " + e.getMessage());
+
+		}
+		log.info("RoomList : " + roomList);
+		return roomList;
 	}
 
 }

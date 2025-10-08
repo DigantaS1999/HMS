@@ -13,8 +13,6 @@ import javax.persistence.Id;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-
 @Entity
 @Table(name = "hotels")
 public class Hotel {
@@ -30,12 +28,8 @@ public class Hotel {
 	@Column(nullable = false)
 	private String hotelCity;
 
-	@OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-	@JsonManagedReference
+	@OneToMany(mappedBy = "hotelId", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
 	private Set<Room> rooms = new HashSet<Room>();
-
-	@OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-	private Set<Booking> bookings = new HashSet<Booking>();
 
 	public Hotel() {
 
@@ -87,14 +81,6 @@ public class Hotel {
 
 	public void setRooms(Set<Room> rooms) {
 		this.rooms = rooms;
-	}
-
-	public Set<Booking> getBookings() {
-		return bookings;
-	}
-
-	public void setBookings(Set<Booking> bookings) {
-		this.bookings = bookings;
 	}
 
 	@Override

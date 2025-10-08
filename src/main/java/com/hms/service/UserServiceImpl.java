@@ -5,6 +5,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.hms.dao.UserDAO;
@@ -18,6 +19,7 @@ public class UserServiceImpl implements UserService {
 
 	@Autowired
 	private UserDAO userDao;
+	private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
 	@Override
 	public ApiResponse login(String userName, String password) {
@@ -25,14 +27,10 @@ public class UserServiceImpl implements UserService {
 		try {
 			User user = userDao.findByUserName(userName);
 			log.info("User : " + user);
-			if (user != null) {
-				if (user.getPassword().equals(password)) {
-					apiResponse = new ApiResponse("success", "Login successfully", user);
-				} else {
-					apiResponse = new ApiResponse("failed", "Login failed. Please enter valid password.");
-				}
+			if (user != null && passwordEncoder.matches(password, user.getPassword())) {
+				apiResponse = new ApiResponse("success", "Login successfully", user);
 			} else {
-				apiResponse = new ApiResponse("failed", "Login failed. Please enter valid username and password.");
+				apiResponse = new ApiResponse("failed", "Login failed. Please enter valid password.");
 			}
 		} catch (Exception e) {
 			log.error("Exception : " + e.getMessage());
@@ -50,6 +48,7 @@ public class UserServiceImpl implements UserService {
 			if (user1 != null) {
 				apiResponse = new ApiResponse("Failed", "Username already exist.");
 			} else {
+				user.setPassword(passwordEncoder.encode(user.getPassword()));
 				userDao.save(user);
 				apiResponse = new ApiResponse("success", "User Register successfully");
 			}
@@ -63,32 +62,93 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public User findByUserId(int userId) {
+	public ApiResponse findByUserId(int userId) {
+		ApiResponse apiResponse = null;
+		try {
 
-		return userDao.findById(userId);
+			User user = userDao.findById(userId);
+			if (user != null) {
+				apiResponse = new ApiResponse("success", "User Found successfully", user);
+			} else {
+				apiResponse = new ApiResponse("failed", "User not Found");
+			}
+		} catch (Exception e) {
+			log.error("Exception : " + e.getMessage());
+
+			apiResponse = new ApiResponse("failed", "failed to found user" + e.getMessage());
+		}
+		log.info("ApiResponse : " + apiResponse);
+		return apiResponse;
 	}
 
 	@Override
-	public User findByUserName(String userName) {
+	public ApiResponse findByUserName(String userName) {
+		ApiResponse apiResponse = null;
+		try {
+			User user = userDao.findByUserName(userName);
+			if (user != null) {
+				apiResponse = new ApiResponse("success", "User Found successfully", user);
+			} else {
+				apiResponse = new ApiResponse("failed", "User not Found");
+			}
+		} catch (Exception e) {
+			log.error("Exception : " + e.getMessage());
 
-		return userDao.findByUserName(userName);
+			apiResponse = new ApiResponse("failed", "failed to found user" + e.getMessage());
+		}
+		log.info("ApiResponse : " + apiResponse);
+		return apiResponse;
 	}
 
 	@Override
-	public List<User> fingAllUser() {
+	public ApiResponse fingAllUser() {
+		ApiResponse apiResponse = null;
+		try {
+			List<User> userList = userDao.findAllUser();
+			apiResponse = new ApiResponse("success", "User list Found successfully", userList);
 
-		return userDao.findAllUser();
+		} catch (Exception e) {
+			log.error("Exception : " + e.getMessage());
+
+			apiResponse = new ApiResponse("failed", "failed to found user" + e.getMessage());
+		}
+		log.info("ApiResponse : " + apiResponse);
+		return apiResponse;
 	}
 
 	@Override
-	public void deleteById(int userId) {
+	public ApiResponse deleteById(int userId) {
+		ApiResponse apiResponse = null;
+		try {
+			userDao.deleteById(userId);
+			apiResponse = new ApiResponse("success", "User deleted successfully");
 
-		userDao.deleteById(userId);
+		} catch (Exception e) {
+			log.error("Exception : " + e.getMessage());
+
+			apiResponse = new ApiResponse("failed", "failed to found user" + e.getMessage());
+		}
+		log.info("ApiResponse : " + apiResponse);
+		return apiResponse;
 	}
 
 	@Override
-	public void updateUser(User user) {
-		userDao.updateUser(user);
+	public ApiResponse updateUser(User user) {
+		ApiResponse apiResponse = null;
+		try {
+			User user1 = userDao.findById(user.getUserId());
+			if (user != null) {
+				userDao.updateUser(user);
+				apiResponse = new ApiResponse("success", "User updated successfully");
+
+			}
+		} catch (Exception e) {
+			log.error("Exception : " + e.getMessage());
+
+			apiResponse = new ApiResponse("failed", "failed to update user" + e.getMessage());
+		}
+		log.info("ApiResponse : " + apiResponse);
+		return apiResponse;
 
 	}
 

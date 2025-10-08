@@ -1,5 +1,7 @@
 package com.hms.controller;
 
+import javax.servlet.http.HttpSession;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,7 +9,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.hms.model.User;
@@ -23,11 +24,12 @@ public class AuthController {
 	private UserService userService;
 
 	@PostMapping("/login")
-	public ApiResponse login(@RequestParam String userName, @RequestParam String password) {
+	public ApiResponse login(HttpSession session, @RequestParam String userName, @RequestParam String password) {
 		log.info("Inside login");
 		log.info(userName + " " + password);
-		return userService.login(userName, password);
-
+		ApiResponse response = userService.login(userName, password);
+		session.setAttribute("userData", response.getData());
+		return response;
 	}
 
 	@PostMapping("/register")

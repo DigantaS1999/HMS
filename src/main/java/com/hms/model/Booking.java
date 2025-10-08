@@ -13,7 +13,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Entity
 @Table(name = "bookings")
@@ -25,10 +25,28 @@ public class Booking {
 	@Column(nullable = false)
 	private double totalAmount;
 	@Column(nullable = false)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	private LocalDate checkIn;
 	@Column(nullable = false)
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
 	private LocalDate checkOut;
 	private int days;
+
+//	private int userId;
+//	private int hotelId;
+//	private int roomId;
+
+	@ManyToOne
+	@JoinColumn(name = "userId")
+	private User user;
+
+	@ManyToOne
+	@JoinColumn(name = "hotelId")
+	private Hotel hotel;
+
+	@ManyToOne
+	@JoinColumn(name = "roomId")
+	private Room room;
 
 	public enum BookingStatus {
 		BOOKED, CANCELLED
@@ -37,19 +55,6 @@ public class Booking {
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private BookingStatus bookingStatus;
-
-	@ManyToOne
-	@JoinColumn(name = "userId", nullable = false)
-	private User user;
-
-	@ManyToOne
-	@JoinColumn(name = "hotelId", nullable = false)
-	@JsonBackReference
-	private Hotel hotel;
-
-	@ManyToOne
-	@JoinColumn(name = "roomId", nullable = false)
-	private Room room;
 
 	public Booking() {
 
@@ -69,14 +74,6 @@ public class Booking {
 
 	public void setTotalAmount(double totalAmount) {
 		this.totalAmount = totalAmount;
-	}
-
-	public User getUser() {
-		return user;
-	}
-
-	public void setUser(User user) {
-		this.user = user;
 	}
 
 	public LocalDate getCheckIn() {
@@ -103,20 +100,28 @@ public class Booking {
 		this.days = days;
 	}
 
-	public Hotel getHotel() {
-		return hotel;
-	}
-
-	public void setHotel(Hotel hotel) {
-		this.hotel = hotel;
-	}
-
 	public BookingStatus getBookingStatus() {
 		return bookingStatus;
 	}
 
 	public void setBookingStatus(BookingStatus bookingStatus) {
 		this.bookingStatus = bookingStatus;
+	}
+
+	public User getUser() {
+		return user;
+	}
+
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+	public Hotel getHotel() {
+		return hotel;
+	}
+
+	public void setHotel(Hotel hotel) {
+		this.hotel = hotel;
 	}
 
 	public Room getRoom() {
@@ -130,8 +135,8 @@ public class Booking {
 	@Override
 	public String toString() {
 		return "Booking [bookingId=" + bookingId + ", totalAmount=" + totalAmount + ", checkIn=" + checkIn
-				+ ", checkOut=" + checkOut + ", days=" + days + ", bookingStatus=" + bookingStatus + ", user=" + user
-				+ ", hotel=" + hotel + ", room=" + room + "]";
+				+ ", checkOut=" + checkOut + ", days=" + days + ", user=" + user + ", hotel=" + hotel + ", room=" + room
+				+ ", bookingStatus=" + bookingStatus + "]";
 	}
 
 }

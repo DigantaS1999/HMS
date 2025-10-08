@@ -1,5 +1,6 @@
 package com.hms.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.hibernate.Session;
@@ -8,6 +9,7 @@ import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import com.hms.dto.HotelDTO;
 import com.hms.model.Hotel;
 
 @Repository
@@ -76,10 +78,9 @@ public class HotelDAOImpl implements HotelDAO {
 	public List<Hotel> findAllHotel() {
 		Session session = sessionFactory.openSession();
 		Transaction tx = session.beginTransaction();
-		List<Hotel> hotelList = session.createQuery("from Hotel", Hotel.class).getResultList();
+		List<Hotel> hotelList = session.createQuery("FROM Hotel", Hotel.class).getResultList();
 		tx.commit();
 		session.close();
 		return hotelList;
 	}
-
 }

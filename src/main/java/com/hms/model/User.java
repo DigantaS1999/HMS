@@ -38,9 +38,6 @@ public class User {
 	@Column(nullable = false)
 	private String adharNo;
 
-	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-	@JsonIgnore
-	private Set<Booking> bookings = new HashSet<Booking>();
 
 	public enum Role {
 		ADMIN, CUSTOMER
@@ -126,13 +123,7 @@ public class User {
 		this.role = role;
 	}
 
-	public Set<Booking> getBookings() {
-		return bookings;
-	}
-
-	public void setBookings(Set<Booking> bookings) {
-		this.bookings = bookings;
-	}
+	
 
 	@Override
 	public String toString() {

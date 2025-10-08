@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.hms.model.User;
 import com.hms.service.UserService;
+import com.hms.utils.ApiResponse;
 
 @RestController
 @RequestMapping("/users")
@@ -20,27 +21,25 @@ public class UserController {
 	@Autowired
 	private UserService userService;
 
-	
-
 	@GetMapping("/byId/{userId}")
-	User findUserByUserId(@PathVariable int userId) {
+	ApiResponse findUserByUserId(@PathVariable int userId) {
 		return userService.findByUserId(userId);
 
 	}
 
 	@GetMapping("/byName/{userName}")
-	User findByUserName(@PathVariable String userName) {
+	ApiResponse findByUserName(@PathVariable String userName) {
 		return userService.findByUserName(userName);
 	}
 
 	@GetMapping
-	List<User> findAllUser() {
+	ApiResponse findAllUser() {
 		return userService.fingAllUser();
 	}
-	
+
 	@DeleteMapping("/{userId}")
-	void deleteUserById(@PathVariable int userId) {
-		userService.deleteById(userId);
+	ApiResponse deleteUserById(@PathVariable int userId) {
+		return userService.deleteById(userId);
 	}
 
 }

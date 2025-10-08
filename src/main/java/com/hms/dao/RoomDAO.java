@@ -10,6 +10,8 @@ public interface RoomDAO {
 	void save(Room room);
 
 	Room findByRoomId(int roomId);
+	
+	List<Room> findByHotelId(int hotelId);
 
 	Room findByRoomNumberAndType(int roomNumber, String roomType, int hotelId);
 
